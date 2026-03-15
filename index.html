@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Note For You 💖</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Outfit:wght@400;600;800&family=Dancing+Script:wght@400;700&family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div class="grain-overlay"></div>
+    <button id="theme-toggle" class="theme-toggle" title="Toggle Starry Night Mode">🌙 Night Mode</button>
+    <div id="mouse-aura" class="mouse-aura"></div>
+    <div id="music-toggle" class="music-toggle-float" title="Toggle Music">
+        <span>🎵</span>
+    </div>
+    <div class="app">
+        <div class="stars-bg"></div>
+        <div class="grid-paper"></div>
+        <div class="floating-hearts"></div>
+        <audio id="bg-music" loop>
+            <source src="assets/bhumi.mp3" type="audio/mpeg">
+        </audio>
+
+        <div class="container">
+            <div id="intro-card" class="window">
+                <div class="window-inner">
+                    <div class="window-controls">
+                        <div class="window-control close"></div>
+                        <div class="window-control minimize"></div>
+                        <div class="window-control maximize"></div>
+                    </div>
+
+                    <div class="content intro-letter-content">
+                        <div class="letter-header-row">
+                            <img src="assets/sticker1.gif" alt="sticker center"
+                                class="header-sticker header-sticker-center">
+                            <img src="assets/sticker2.png" alt="sticker right"
+                                class="header-sticker header-sticker-right">
+                        </div>
+
+                        <div class="letter-body-preview">
+                            <h2 class="handwriting-main">Hey My Sweetest Baccha! 💋💗</h2>
+                            <p class="letter-preview-text">
+                                <span id="intro-typing-text"
+                                    data-text="I've put together something special just for you. It's a little journey through our love, filled with sweet memories and a few surprises I've been hiding... ✨"></span><span
+                                    class="intro-cursor">|</span>
+                            </p>
+                            <p class="letter-preview-text" style="margin-bottom: 25px;">
+                                Click below to start the experience. I promise it's filled with more love than words can
+                                say!
+                            </p>
+                        </div>
+                        <button id="btn-open" class="reference-button">
+                            <span class="reference-button-icon">💖</span>
+                            <span class="reference-button-copy">
+                                <span class="reference-button-main">Continue To See More</span>
+                                <span class="reference-button-sub">Tap to open our story</span>
+                            </span>
+                        </button>
+
+                        <img src="assets/hum.png" alt="cat with flowers" class="front-cat-edge">
+                    </div>
+                </div>
+            </div>
+
+            <div id="surprise-container" class="window hidden"
+                style="max-width: 580px; min-height: 520px; display: none;">
+                <div class="window-inner">
+                    <div class="window-controls">
+                        <div class="window-control close"></div>
+                        <div class="window-control minimize"></div>
+                        <div class="window-control maximize"></div>
+                    </div>
+
+                    <div class="content"
+                        style="height: 100%; justify-content: center; padding-top: 50px; padding-bottom: 20px;">
+                        <h2 class="handwriting" style="color: #f04299;">A Love Letter 💌</h2>
+                        <p class="cute-text" style="font-size: 0.9rem;">From my heart to yours</p>
+
+                        <div class="envelope-container" id="envelope-wrapper">
+                            <div class="envelope">
+                                <div class="front-flap"></div>
+                                <div class="front-pocket"></div>
+                                <div class="heart-seal" id="heart-seal-btn">💖</div>
+
+                                <div class="letter">
+                                    <div class="letter-content">
+                                        <div
+                                            style="display: flex; justify-content: space-between; width: 100%; align-items: center; border-bottom: 2px dashed #ffb3e6; padding-bottom: 5px; margin-bottom: 10px;">
+                                            <span class="handwriting" style="font-weight: bold; color: #f04299;">To: My
+                                                Sweetest Love</span>
+                                            <img src="assets/hum.png" style="width: 30px;">
+                                        </div>
+
+                                        <p class="letter-text">
+                                            <span id="typing-text"
+                                                data-text="My dearest Bhumi (Mera pyaraa betaa💗)&#10;Every moment with you feels like a beautiful dream. You are the most precious person in my life. Every day with you is a gift. I'm grateful for every second we share.&#10;You make me the best version of myself."></span><span
+                                                class="cursor-blink">|</span>
+                                        </p>
+
+                                        <p class="handwriting"
+                                            style="text-align: right; margin-top: 10px; color: #f04299; font-weight: bold;">
+                                            With all my love,<br>Always yours 💕
+                                        </p>
+                                    </div>
+                                    <div class="stamp" id="stamp">LOVE<br>STAMPED</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <p id="instruction-text" class="cute-text"
+                            style="margin-top: 40px; font-size: 0.8rem; opacity: 0.7;">
+                            Click the envelope to open 💌
+                        </p>
+
+                        <button id="btn-to-how-we-met" class="cute-button" style="margin-top: 20px; display: none;">
+                            Actually... there's more 💖
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="how-we-met-container" class="window hidden" style="display: none;">
+                <div class="window-controls">
+                    <div class="window-control close"></div>
+                    <div class="window-control minimize"></div>
+                    <div class="window-control maximize"></div>
+                </div>
+                <div class="content">
+                    <h2 class="handwriting" style="color: #f04299; margin-bottom: 20px;">How We Met 🌸</h2>
+
+                    <div class="love-counter-box glass-card">
+                        <p style="font-size: 0.9rem; margin-bottom: 5px; opacity: 0.8;">Time Since We Met:</p>
+                        <div id="love-counter" class="love-counter">00 days 00h 00m 00s</div>
+                    </div>
+
+                    <p class="cute-text"
+                        style="font-family: 'Dancing Script', cursive; font-size: 1.4rem; line-height: 1.6; margin-top: 15px;">
+                        It feels like it was just yesterday when our paths first crossed.
+                        That moment changed my life forever.
+                    </p>
+
+                    <div class="timeline">
+                        <div class="timeline-item"><span>2023 ❤️</span> First conversation</div>
+                        <div class="timeline-item"><span>2024 🌸</span> First trip together</div>
+                        <div class="timeline-item"><span>2025 💫</span> Best memories</div>
+                        <div class="timeline-item"><span>2026 🎂</span> Her birthday</div>
+                    </div>
+
+                    <button id="btn-to-gallery" class="cute-button" style="margin-top: 20px;">
+                        See Our Memories 📸
+                    </button>
+                </div>
+            </div>
+
+            <div id="memories-gallery-container" class="window hidden" style="display: none;">
+                <div class="window-inner">
+                    <div class="window-controls">
+                        <div class="window-control close"></div>
+                        <div class="window-control minimize"></div>
+                        <div class="window-control maximize"></div>
+                    </div>
+                    <div class="content">
+                        <h2 class="handwriting" style="color: #f04299; margin-bottom: 20px;">Our Memories Gallery 📸✨
+                        </h2>
+
+                        <div class="memory-carousel-container">
+                            <button class="carousel-btn prev-btn">❮</button>
+                            <div class="memory-carousel" id="memory-slider">
+                                <div class="gallery-item polaroid">
+                                    <img src="https://i.giphy.com/media/v1.Y2lkPTc5MGI3NjExNHJqZ3QxZ3R6Z3R6Z3R6Z3R6Z3R6Z3R6Z3R6Z3R6Z3R6Z3R6Z3R6JmR5cD1lbWJlZF92MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/CT5Ye7uVJLFtu/giphy.gif"
+                                        alt="Hug">
+                                    <p class="polaroid-text">Warm Hugs</p>
+                                </div>
+                                <div class="gallery-item polaroid">
+                                    <img src="https://i.giphy.com/media/v1.Y2lkPTc5MGI3NjExNHJqZ3QxZ3R6Z3R6Z3R6Z3R6Z3R6Z3R6Z3R6Z3R6Z3R6Z3R6Z3R6JmR5cD1lbWJlZF92MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/MDJ9IbxxvDUQM/giphy.gif"
+                                        alt="Cat">
+                                    <p class="polaroid-text">Cute Vibes</p>
+                                </div>
+                                <div class="gallery-item polaroid">
+                                    <img src="https://i.giphy.com/media/v1.Y2lkPTc5MGI3NjExNHJqZ3QxZ3R6Z3R6Z3R6Z3R6Z3R6Z3R6Z3R6Z3R6Z3R6Z3R6Z3R6JmR5cD1lbWJlZF92MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/VbnUQpnihPSIgIXuZv/giphy.gif"
+                                        alt="Love">
+                                    <p class="polaroid-text">Just Us</p>
+                                </div>
+                                <div class="gallery-item polaroid">
+                                    <img src="https://i.giphy.com/media/v1.Y2lkPTc5MGI3NjExNHJqZ3QxZ3R6Z3R6Z3R6Z3R6Z3R6Z3R6Z3R6Z3R6Z3R6Z3R6Z3R6JmR5cD1lbWJlZF92MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/CT5Ye7uVJLFtu/giphy.gif"
+                                        alt="Happy">
+                                    <p class="polaroid-text">Together Forever</p>
+                                </div>
+                            </div>
+                            <button class="carousel-btn next-btn">❯</button>
+                        </div>
+
+                        <button id="btn-to-reasons" class="cute-button" style="margin-top: 20px;">
+                            Why You're Special 💖
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div id="reasons-love-container" class="window hidden" style="display: none;">
+                <div class="window-controls">
+                    <div class="window-control close"></div>
+                    <div class="window-control minimize"></div>
+                    <div class="window-control maximize"></div>
+                </div>
+                <div class="content">
+                    <h2 class="handwriting" style="color: #f04299; margin-bottom: 20px;">Reasons I Love You ✨</h2>
+                    <div class="memory-grid">
+                        <div class="memory-card">
+                            <div class="memory-card-inner">
+                                <div class="memory-card-front holographic">
+                                    <img src="https://i.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif" alt="Smile">
+                                </div>
+                                <div class="memory-card-back">
+                                    <p>Your smile lights up my whole world 🌍✨</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="memory-card">
+                            <div class="memory-card-inner">
+                                <div class="memory-card-front holographic">
+                                    <img src="https://i.giphy.com/media/VbnUQpnihPSIgIXuZv/giphy.gif" alt="Laugh">
+                                </div>
+                                <div class="memory-card-back">
+                                    <p>You make me laugh even when I don't feel like smiling 😊</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="memory-card">
+                            <div class="memory-card-inner">
+                                <div class="memory-card-front holographic">
+                                    <img src="https://i.giphy.com/media/CT5Ye7uVJLFtu/giphy.gif" alt="Voice">
+                                </div>
+                                <div class="memory-card-back">
+                                    <p>Just hearing your voice makes my day 100x better 📞💕</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="love-meter-container minimal-meter">
+                        <div class="love-meter-bar">
+                            <div id="love-meter-fill" class="love-meter-fill"></div>
+                        </div>
+                        <button id="btn-test-love" class="minimal-btn">Test My Love ✨</button>
+                        <p id="love-meter-status"></p>
+                    </div>
+
+                    <button id="btn-to-wish" class="cute-button" style="margin-top: 20px;">
+                        Make a Wish 🎂
+                    </button>
+                </div>
+            </div>
+
+            <div id="birthday-wish-container" class="window hidden" style="display: none;">
+                <div class="window-controls">
+                    <div class="window-control close"></div>
+                    <div class="window-control minimize"></div>
+                    <div class="window-control maximize"></div>
+                </div>
+                <div class="content">
+                    <h2 class="handwriting" style="margin-bottom: 20px;">A Special Wish For You 🎵🎂</h2>
+                    <p class="cute-text">Here is a playlist dedicated to you, my love.</p>
+                    <div class="music-player">
+                        <div class="song-card" onclick="playSong('song1')">
+                            <img src="assets/music1.jpg" alt="Song 1">
+                            <div class="song-info">
+                                <h3>Dil Cheeze Tujhe Dedi</h3>
+                                <p>Just for you</p>
+                            </div>
+                            <div class="play-icon">▶</div>
+                            <audio id="song1" src="assets/music1.mp3"></audio>
+                        </div>
+                        <div class="song-card" onclick="playSong('song2')">
+                            <img src="assets/music2.jpg" alt="Song 2">
+                            <div class="song-info">
+                                <h3>If the world was ending</h3>
+                                <p>I'd want to be next to you</p>
+                            </div>
+                            <div class="play-icon">▶</div>
+                            <audio id="song2" src="assets/music2.mp3"></audio>
+                        </div>
+                        <div class="song-card" onclick="playSong('song3')">
+                            <img src="assets/music3.jpg" alt="Song 3">
+                            <div class="song-info">
+                                <h3>Perfect</h3>
+                                <p>To the girl of my dreams</p>
+                            </div>
+                            <div class="play-icon">▶</div>
+                            <audio id="song3" src="assets/music3.mp3"></audio>
+                        </div>
+                    </div>
+                    <button id="btn-to-final" class="cute-button" style="margin-top: 20px;">
+                        Open My Final Surprise 💝
+                    </button>
+                </div>
+            </div>
+            <div id="final-surprise-container" class="window hidden" style="display: none;">
+                <div class="window-controls">
+                    <div class="window-control close"></div>
+                    <div class="window-control minimize"></div>
+                    <div class="window-control maximize"></div>
+                </div>
+
+                <div class="content celebrate-content">
+                    <div id="fireworks-canvas"></div>
+                    <h1 class="grand-birthday-text">Happy Birthday My Love 🎂</h1>
+                    <p class="final-message">You mean the world to me.</p>
+
+                    <div class="floating-emojis">
+                        <span>✨</span><span>💖</span><span>🌸</span><span>🌟</span><span>💋</span>
+                    </div>
+
+                    <button class="cute-button" style="margin-top: 40px;" onclick="location.reload()">
+                        Restart Experience 🔄
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="secret-mission-container" onclick="this.style.display = 'none';">
+        <div class="secret-card">
+            <h1 class="handwriting" style="color: var(--primary-color);">Secret Message Found! 💌✨</h1>
+            <p class="cute-text" style="color: white;">
+                Bhumi, you are the missing piece of my soul. 💋<br>
+                Thank you for being my everything.<br>
+                Click anywhere to return.
+            </p>
+            <div style="font-size: 50px;">💖🔒✨</div>
+        </div>
+    </div>
+
+    <div id="lightbox" class="lightbox">
+        <span class="lightbox-close">&times;</span>
+        <div class="lightbox-content-wrapper">
+            <div id="lightbox-media-container"></div>
+            <p id="lightbox-caption" class="handwriting"></p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+
+</html>
