@@ -192,10 +192,72 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
+    function initCalendarCards() {
+        const cards = sections.s2.querySelectorAll('.calendar-card');
+        const btnOpenAll = document.getElementById('btn-open-all-cards');
+        let allOpened = false;
+
+        cards.forEach((card) => {
+            card.addEventListener('click', (e) => {
+                // Return to normal mode if user clicks an individual card
+                if (allOpened) {
+                    allOpened = false;
+                    if (btnOpenAll) btnOpenAll.innerText = 'Open All Cards 🌟';
+                }
+
+                if (card.classList.contains('flipped')) {
+                    card.classList.remove('flipped');
+                } else {
+                    cards.forEach(c => c.classList.remove('flipped'));
+                    card.classList.add('flipped');
+                    createHeartBurst(e.clientX, e.clientY);
+                    
+                    const typewriterEl = card.querySelector('.calendar-typewriter');
+                    if (typewriterEl && !typewriterEl.classList.contains('typed')) {
+                        typewriterEl.classList.add('typed');
+                        const text = typewriterEl.getAttribute('data-text');
+                        setTimeout(() => {
+                            typeWriter(typewriterEl, text, 0, 35);
+                        }, 300);
+                    }
+                }
+            });
+        });
+
+        if (btnOpenAll) {
+            btnOpenAll.addEventListener('click', (e) => {
+                createHeartBurst(e.clientX, e.clientY);
+                allOpened = !allOpened;
+                
+                if (allOpened) {
+                    btnOpenAll.innerText = 'Close All Cards 🌙';
+                    cards.forEach((card, i) => {
+                        if (!card.classList.contains('flipped')) {
+                            setTimeout(() => {
+                                card.classList.add('flipped');
+                                const typeEl = card.querySelector('.calendar-typewriter');
+                                if (typeEl && !typeEl.classList.contains('typed')) {
+                                    typeEl.classList.add('typed');
+                                    const text = typeEl.getAttribute('data-text');
+                                    setTimeout(() => typeWriter(typeEl, text, 0, 35), 300);
+                                }
+                            }, i * 150);
+                        }
+                    });
+                } else {
+                    btnOpenAll.innerText = 'Open All Cards 🌟';
+                    cards.forEach(card => card.classList.remove('flipped'));
+                }
+            });
+        }
+    }
+
     if (btnToHowWeMet) btnToHowWeMet.addEventListener('click', (e) => {
         createHeartBurst(e.clientX, e.clientY);
         startFireworks();
-        transition(sections.s1, sections.s2);
+        transition(sections.s1, sections.s2, () => {
+            initCalendarCards();
+        });
     });
 
     if (btnToGallery) btnToGallery.addEventListener('click', (e) => {

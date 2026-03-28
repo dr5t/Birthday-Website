@@ -1438,6 +1438,7 @@ body.starry-night .content,
 body.starry-night .handwriting-main,
 body.starry-night .letter-text,
 body.starry-night .timeline-item,
+body.starry-night .calendar-event,
 body.starry-night .song-info h3,
 body.starry-night .final-message,
 body.starry-night .polaroid-text,
@@ -1446,7 +1447,20 @@ body.starry-night .memory-card-back p {
     color: var(--ios-text-main);
 }
 
-body.starry-night .cute-text {
+body.starry-night .calendar-front,
+body.starry-night .calendar-back {
+    background: rgba(40, 40, 60, 0.45);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+body.starry-night .calendar-card:hover .calendar-front,
+body.starry-night .calendar-card:hover .calendar-back {
+    box-shadow: 0 8px 15px rgba(240, 66, 153, 0.25);
+}
+
+body.starry-night .cute-text,
+body.starry-night .calendar-typewriter {
     color: var(--ios-text-muted);
 }
 
@@ -1651,32 +1665,90 @@ body.starry-night .grain-overlay {
     letter-spacing: 1px;
 }
 
-.timeline {
+.calendar-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
     margin: 25px 0;
+    width: 100%;
+    justify-content: center;
+}
+
+.calendar-card {
+    perspective: 1000px;
+    flex: 1 1 calc(50% - 15px);
+    min-width: 140px;
+    cursor: pointer;
+}
+
+.calendar-inner {
+    display: grid;
+    transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    transform-style: preserve-3d;
+    width: 100%;
+}
+
+.calendar-card.flipped .calendar-inner {
+    transform: rotateY(180deg);
+}
+
+.calendar-front, .calendar-back {
+    grid-area: 1 / 1;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    background: rgba(255, 255, 255, 0.45);
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    border-radius: 12px;
+    padding: 15px;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: box-shadow 0.3s ease;
+}
+
+.calendar-back {
+    transform: rotateY(180deg);
+    background: rgba(255, 255, 255, 0.6);
+}
+
+.calendar-card:hover .calendar-front,
+.calendar-card:hover .calendar-back {
+    box-shadow: 0 8px 15px rgba(240, 66, 153, 0.15);
+}
+
+.calendar-date {
+    background: linear-gradient(135deg, #ff83c2, #f04299);
+    color: white;
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin-bottom: 8px;
+    display: inline-block;
+    box-shadow: 0 2px 5px rgba(240, 66, 153, 0.3);
+}
+
+.calendar-event {
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.05rem;
+    color: #444;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.calendar-typewriter {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 0.95rem;
+    color: #444;
+    line-height: 1.4;
     text-align: left;
-    padding-left: 20px;
-    border-left: 2px dashed rgba(240, 66, 153, 0.3);
-}
-
-.timeline-item {
-    position: relative;
-    margin-bottom: 15px;
-    padding-left: 15px;
-    font-size: 1.1rem;
-    color: #555;
-}
-
-.timeline-item span {
-    font-weight: bold;
-    color: #f04299;
-    margin-right: 10px;
-}
-
-.timeline-item::before {
-    content: '🌸';
-    position: absolute;
-    left: -12px;
-    top: 0;
+    width: 100%;
+    margin: 0;
 }
 
 .polaroid {
