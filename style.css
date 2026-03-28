@@ -639,16 +639,22 @@ body {
     line-height: 1.4;
 }
 
+.emoji-fix {
+    -webkit-text-fill-color: initial !important;
+    color: initial !important;
+}
+
 h1 {
     font-family: 'Playfair Display', serif;
     font-size: 2.2rem;
-    color: #333;
+    color: transparent !important;
     margin-bottom: 12px;
-    background: linear-gradient(135deg, #f04299, #6a11cb);
+    background: linear-gradient(90deg, #ff1b6b, #45caff, #ff1b6b, #45caff);
+    background-size: 300% auto;
     background-clip: text;
     -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.05));
+    -webkit-text-fill-color: transparent !important;
+    animation: neon-gradient-flow 4s linear infinite, neon-glow-pulse 2s ease-in-out infinite alternate;
     letter-spacing: -1px;
     font-weight: 700;
 }
@@ -656,10 +662,40 @@ h1 {
 h2 {
     font-family: 'Playfair Display', serif;
     font-size: 1.6rem;
-    color: #444;
+    color: transparent !important;
     margin-bottom: 12px;
+    background: linear-gradient(90deg, #ff0844, #ffb199, #ff0844, #ffb199);
+    background-size: 300% auto;
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent !important;
+    animation: neon-gradient-flow 5s linear infinite, neon-glow-pulse2 2s ease-in-out infinite alternate;
     letter-spacing: -0.5px;
 }
+
+@keyframes neon-gradient-flow {
+    0% { background-position: 0% center; }
+    100% { background-position: 300% center; }
+}
+
+@keyframes neon-glow-pulse {
+    0% {
+        filter: drop-shadow(0 0 5px rgba(255, 27, 107, 0.4)) drop-shadow(0 0 10px rgba(69, 202, 255, 0.2));
+    }
+    100% {
+        filter: drop-shadow(0 0 8px rgba(255, 27, 107, 0.7)) drop-shadow(0 0 15px rgba(69, 202, 255, 0.5));
+    }
+}
+
+@keyframes neon-glow-pulse2 {
+    0% {
+        filter: drop-shadow(0 0 4px rgba(255, 8, 68, 0.4)) drop-shadow(0 0 8px rgba(255, 177, 153, 0.2));
+    }
+    100% {
+        filter: drop-shadow(0 0 7px rgba(255, 8, 68, 0.7)) drop-shadow(0 0 12px rgba(255, 177, 153, 0.5));
+    }
+}
+
 
 .cute-text {
     font-size: 0.95rem;
@@ -1426,13 +1462,7 @@ body.starry-night .window-control.maximize {
     box-shadow: 0 0 10px rgba(39, 201, 63, 0.65);
 }
 
-body.starry-night h1,
-body.starry-night h2 {
-    color: transparent !important;
-    background: linear-gradient(135deg, #fff, #b3e5fc);
-    background-clip: text;
-    -webkit-background-clip: text;
-}
+
 
 body.starry-night .content,
 body.starry-night .handwriting-main,
