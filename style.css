@@ -1665,6 +1665,17 @@ body.starry-night .grain-overlay {
     letter-spacing: 1px;
 }
 
+.highlight-glow-button {
+    animation: buttonPulseFloat 2.4s ease-in-out infinite, extraGlow 1.5s alternate infinite;
+    transform: scale(1.05);
+    border: 2px solid #ff66b2;
+    box-shadow: 0 0 15px rgba(255, 102, 178, 0.6);
+}
+@keyframes extraGlow {
+    0% { box-shadow: 0 0 10px rgba(255, 105, 180, 0.5); }
+    100% { box-shadow: 0 0 25px rgba(255, 105, 180, 0.9); }
+}
+
 .calendar-grid {
     display: flex;
     flex-wrap: wrap;
@@ -1677,15 +1688,51 @@ body.starry-night .grain-overlay {
 .calendar-card {
     perspective: 1000px;
     flex: 1 1 calc(50% - 15px);
+    margin: 0;
     min-width: 140px;
+    width: auto;
+    height: 210px;
     cursor: pointer;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    transform-origin: center center;
+}
+
+.calendar-grid.stacked {
+    gap: 0;
+}
+
+.calendar-grid.stacked .calendar-card {
+    flex: 0 0 140px;
+    margin-right: -130px; /* Overlaps with 10px peek */
+}
+
+/* Ensure the last card doesn't have a huge negative margin which would shift the center */
+.calendar-grid.stacked .calendar-card:last-child {
+    margin-right: 0;
+}
+
+/* Add slight randomized rotation to feel like a real deck when stacked */
+.calendar-grid.stacked .calendar-card:nth-child(1) { transform: rotate(-4deg) translateY(2px); z-index: 1;}
+.calendar-grid.stacked .calendar-card:nth-child(2) { transform: rotate(2deg) translateY(-1px); z-index: 2;}
+.calendar-grid.stacked .calendar-card:nth-child(3) { transform: rotate(-2deg); z-index: 3;}
+.calendar-grid.stacked .calendar-card:nth-child(4) { transform: rotate(3deg) translateY(3px); z-index: 4;}
+.calendar-grid.stacked .calendar-card:nth-child(5) { transform: rotate(-1deg) translateY(-2px); z-index: 5;}
+.calendar-grid.stacked .calendar-card:nth-child(6) { transform: rotate(4deg); z-index: 6;}
+.calendar-grid.stacked .calendar-card:nth-child(7) { transform: rotate(-3deg) translateY(1px); z-index: 7;}
+.calendar-grid.stacked .calendar-card:nth-child(8) { transform: rotate(1deg); z-index: 8;}
+
+/* Add hover effect only when stacked */
+.calendar-grid.stacked .calendar-card:hover {
+    transform: translateY(-8px) rotate(0deg);
+    z-index: 10;
 }
 
 .calendar-inner {
     display: grid;
-    transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    transition: transform 1.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
     transform-style: preserve-3d;
     width: 100%;
+    height: 100%;
 }
 
 .calendar-card.flipped .calendar-inner {
@@ -1709,11 +1756,14 @@ body.starry-night .grain-overlay {
     align-items: center;
     justify-content: center;
     transition: box-shadow 0.3s ease;
+    overflow: hidden;
 }
 
 .calendar-back {
     transform: rotateY(180deg);
     background: rgba(255, 255, 255, 0.6);
+    overflow-y: auto;
+    justify-content: flex-start;
 }
 
 .calendar-card:hover .calendar-front,

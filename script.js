@@ -193,13 +193,72 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function initCalendarCards() {
+        const grid = sections.s2.querySelector('.calendar-grid');
         const cards = sections.s2.querySelectorAll('.calendar-card');
         const btnOpenAll = document.getElementById('btn-open-all-cards');
         let allOpened = false;
 
+        function spreadDeck() {
+            if (!grid.classList.contains('stacked')) return;
+            const firstRects = Array.from(cards).map(card => card.getBoundingClientRect());
+            grid.classList.remove('stacked');
+            const lastRects = Array.from(cards).map(card => card.getBoundingClientRect());
+            
+            cards.forEach((card, i) => {
+                const dx = firstRects[i].left - lastRects[i].left;
+                const dy = firstRects[i].top - lastRects[i].top;
+                const r = [-4, 2, -2, 3, -1, 4, -3, 1][i] || 0;
+                card.style.transition = 'none';
+                card.style.transform = `translate(${dx}px, ${dy}px) rotate(${r}deg)`;
+            });
+
+            grid.offsetHeight; // force reflow
+
+            cards.forEach((card) => {
+                const randomDelay = Math.random() * 1000;
+                const duration = 1200 + Math.random() * 800; // 1.2s to 2s
+                setTimeout(() => {
+                    card.style.transition = `transform ${duration}ms cubic-bezier(0.34, 1.56, 0.64, 1)`;
+                    card.style.transform = `translate(0px, 0px) rotate(0deg)`;
+                    setTimeout(() => { card.style.transition = ''; card.style.transform = ''; }, duration);
+                }, randomDelay);
+            });
+        }
+
+        function stackDeck() {
+            if (grid.classList.contains('stacked')) return;
+            const firstRects = Array.from(cards).map(card => card.getBoundingClientRect());
+            grid.classList.add('stacked');
+            const lastRects = Array.from(cards).map(card => card.getBoundingClientRect());
+            
+            cards.forEach((card, i) => {
+                const dx = firstRects[i].left - lastRects[i].left;
+                const dy = firstRects[i].top - lastRects[i].top;
+                card.style.transition = 'none';
+                card.style.transform = `translate(${dx}px, ${dy}px) rotate(0deg)`;
+            });
+
+            grid.offsetHeight; // force reflow
+
+            cards.forEach((card, i) => {
+                const randomDelay = Math.random() * 800;
+                const r = [-4, 2, -2, 3, -1, 4, -3, 1][i] || 0;
+                setTimeout(() => {
+                    card.style.transition = `transform 1.2s cubic-bezier(0.25, 1, 0.5, 1)`;
+                    card.style.transform = `translate(0px, 0px) rotate(${r}deg)`;
+                    setTimeout(() => { card.style.transition = ''; card.style.transform = ''; }, 1200);
+                }, randomDelay);
+            });
+        }
+
         cards.forEach((card) => {
             card.addEventListener('click', (e) => {
-                // Return to normal mode if user clicks an individual card
+                if (grid && grid.classList.contains('stacked')) {
+                    createHeartBurst(e.clientX, e.clientY);
+                    spreadDeck();
+                    return; 
+                }
+
                 if (allOpened) {
                     allOpened = false;
                     if (btnOpenAll) btnOpenAll.innerText = 'Open All Cards 🌟';
@@ -216,9 +275,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     if (typewriterEl && !typewriterEl.classList.contains('typed')) {
                         typewriterEl.classList.add('typed');
                         const text = typewriterEl.getAttribute('data-text');
-                        setTimeout(() => {
-                            typeWriter(typewriterEl, text, 0, 35);
-                        }, 300);
+                        setTimeout(() => typeWriter(typewriterEl, text, 0, 35), 300);
                     }
                 }
             });
@@ -227,10 +284,19 @@ document.addEventListener('DOMContentLoaded', () => {
         if (btnOpenAll) {
             btnOpenAll.addEventListener('click', (e) => {
                 createHeartBurst(e.clientX, e.clientY);
+                
+                let wasStacked = false;
+                if (grid && grid.classList.contains('stacked')) {
+                    spreadDeck();
+                    wasStacked = true;
+                }
+
                 allOpened = !allOpened;
                 
                 if (allOpened) {
                     btnOpenAll.innerText = 'Close All Cards 🌙';
+                    const baseDelay = wasStacked ? 3000 : 0;
+                    
                     cards.forEach((card, i) => {
                         if (!card.classList.contains('flipped')) {
                             setTimeout(() => {
@@ -241,12 +307,13 @@ document.addEventListener('DOMContentLoaded', () => {
                                     const text = typeEl.getAttribute('data-text');
                                     setTimeout(() => typeWriter(typeEl, text, 0, 35), 300);
                                 }
-                            }, i * 150);
+                            }, baseDelay + i * 250);
                         }
                     });
                 } else {
                     btnOpenAll.innerText = 'Open All Cards 🌟';
                     cards.forEach(card => card.classList.remove('flipped'));
+                    setTimeout(() => { if (grid) stackDeck(); }, 1200);
                 }
             });
         }
