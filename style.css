@@ -2059,6 +2059,8 @@ body.starry-night #love-meter-status {
 
 .memory-carousel-container {
     width: 100%;
+    max-width: 400px;
+    margin: 0 auto;
     overflow: hidden;
     position: relative;
     padding: 20px 0;
@@ -2066,9 +2068,15 @@ body.starry-night #love-meter-status {
 
 .memory-carousel {
     display: flex;
-    gap: 20px;
+    gap: 0;
     transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
-    padding: 0 40px;
+    padding: 0;
+    width: 100%;
+}
+
+.memory-carousel .gallery-item {
+    flex: 0 0 calc(100% - 80px);
+    margin: 0 40px;
 }
 
 .carousel-btn {

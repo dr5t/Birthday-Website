@@ -358,7 +358,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function moveSlider() {
         if (!slider) return;
-        slider.style.transform = `translateX(-${currentSlide * 320}px)`;
+        slider.style.transform = `translateX(-${currentSlide * 100}%)`;
     }
 
     if (nextBtn) nextBtn.addEventListener('click', () => {
