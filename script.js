@@ -371,7 +371,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     function updateLoveCounter() {
-        const startDate = new Date('2023-01-01T00:00:00');
+        const startDate = new Date('2026-03-03T00:00:00');
         const counterEl = document.getElementById('love-counter');
         if (!counterEl) return;
         setInterval(() => {
