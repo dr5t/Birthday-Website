@@ -1072,9 +1072,27 @@ h2 {
     font-size: 0.95rem;
     line-height: 1.4;
     display: flex;
+    flex-direction: column;
     align-items: center;
-    justify-content: center;
+    overflow-y: auto;
     border: 3px solid #ffb3e6;
+}
+
+.memory-card-back p {
+    margin: auto 0;
+    width: 100%;
+    text-align: center;
+}
+
+.memory-card-back::-webkit-scrollbar {
+    width: 6px;
+}
+.memory-card-back::-webkit-scrollbar-track {
+    background: transparent;
+}
+.memory-card-back::-webkit-scrollbar-thumb {
+    background-color: #ffb3e6;
+    border-radius: 10px;
 }
 
 /* Shine effect */
@@ -1361,6 +1379,33 @@ h2 {
 .theme-toggle:hover {
     transform: scale(1.1) rotate(15deg);
     background: rgba(255, 255, 255, 0.5);
+}
+
+.night-mode-hint {
+    position: fixed;
+    top: 70px; /* Right below the night mode button */
+    right: 20px;
+    background: rgba(255, 255, 255, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    padding: 12px 18px;
+    border-radius: 12px;
+    font-size: 0.95rem;
+    color: var(--primary-color);
+    font-weight: 600;
+    box-shadow: 0 8px 32px rgba(240, 66, 153, 0.2);
+    animation: float 4s ease-in-out infinite;
+    z-index: 1000;
+    pointer-events: none;
+    transition: opacity 0.5s ease;
+}
+
+body.starry-night .night-mode-hint {
+    background: rgba(21, 23, 45, 0.7);
+    border-color: rgba(255, 255, 255, 0.3);
+    color: #fff;
+    box-shadow: 0 8px 32px rgba(3, 5, 18, 0.4);
 }
 
 body.starry-night {

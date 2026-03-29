@@ -140,6 +140,9 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     if (btnOpen) btnOpen.addEventListener('click', (e) => {
         createHeartBurst(e.clientX, e.clientY);
+        const nightHint = document.getElementById('night-mode-hint');
+        if (nightHint) nightHint.style.opacity = '0';
+        setTimeout(() => { if (nightHint) nightHint.style.display = 'none'; }, 500);
         transition(introCard, sections.s1);
     });
 
@@ -464,6 +467,10 @@ document.addEventListener('DOMContentLoaded', () => {
             const isNight = document.body.classList.contains('starry-night');
             themeToggle.innerHTML = isNight ? '☀ Day Mode' : '🌙 Night Mode';
             createHeartBurst(window.innerWidth / 2, window.innerHeight / 2);
+            
+            const nightHint = document.getElementById('night-mode-hint');
+            if (nightHint) nightHint.style.opacity = '0';
+            setTimeout(() => { if (nightHint) nightHint.style.display = 'none'; }, 500);
         });
     }
 
