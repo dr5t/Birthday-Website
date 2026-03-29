@@ -1832,6 +1832,11 @@ body.starry-night .grain-overlay {
     justify-content: center;
     transition: box-shadow 0.3s ease;
     overflow: hidden;
+    position: relative; /* Added for overlay positioning */
+}
+
+.calendar-front {
+    padding: 0 !important; /* Remove padding for image to fill front */
 }
 
 .calendar-back {
@@ -1849,21 +1854,44 @@ body.starry-night .grain-overlay {
 .calendar-date {
     background: linear-gradient(135deg, #ff83c2, #f04299);
     color: white;
-    font-size: 0.85rem;
+    font-size: 0.8rem; /* Slightly smaller for overlay */
     font-weight: 600;
     padding: 4px 12px;
     border-radius: 20px;
-    margin-bottom: 8px;
-    display: inline-block;
     box-shadow: 0 2px 5px rgba(240, 66, 153, 0.3);
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+    white-space: nowrap;
+    backdrop-filter: blur(4px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.calendar-front img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    border-radius: 12px;
+    display: block;
 }
 
 .calendar-event {
     font-family: 'Outfit', sans-serif;
-    font-size: 1.05rem;
-    color: #444;
+    font-size: 0.75rem; /* Smaller for overlay */
+    color: #fff;
     font-weight: 600;
-    margin-bottom: 5px;
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+    background: rgba(240, 66, 153, 0.7);
+    padding: 2px 8px;
+    border-radius: 10px;
+    backdrop-filter: blur(4px);
+    white-space: nowrap;
 }
 
 .calendar-typewriter {
