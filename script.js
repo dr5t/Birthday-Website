@@ -118,16 +118,17 @@ document.addEventListener('DOMContentLoaded', () => {
         typeWriter(introTypingTarget, introText, 0, 26);
     }
 
-    function transition(from, to, callback) {
-        if (from) {
+    function transition(from, to) {
+        from.style.opacity = '0';
+        from.style.transform = 'scale(1.1) translateY(-20px)';
+        setTimeout(() => {
             from.classList.add('hidden');
-            setTimeout(() => {
-                from.style.display = 'none';
-                showSectionCinematic(to, callback);
-            }, 800);
-        } else {
-            showSectionCinematic(to, callback);
-        }
+            to.classList.remove('hidden');
+            // Trigger animation
+            to.style.opacity = '1';
+            to.style.transform = 'scale(1) translateY(0)';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }, 800);
     }
 
     function showSectionCinematic(to, callback) {
