@@ -118,17 +118,16 @@ document.addEventListener('DOMContentLoaded', () => {
         typeWriter(introTypingTarget, introText, 0, 26);
     }
 
-    function transition(from, to) {
-        from.style.opacity = '0';
-        from.style.transform = 'scale(1.1) translateY(-20px)';
-        setTimeout(() => {
+    function transition(from, to, callback) {
+        if (from) {
             from.classList.add('hidden');
-            to.classList.remove('hidden');
-            // Trigger animation
-            to.style.opacity = '1';
-            to.style.transform = 'scale(1) translateY(0)';
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }, 800);
+            setTimeout(() => {
+                from.style.display = 'none';
+                showSectionCinematic(to, callback);
+            }, 800);
+        } else {
+            showSectionCinematic(to, callback);
+        }
     }
 
     function showSectionCinematic(to, callback) {
@@ -151,33 +150,6 @@ document.addEventListener('DOMContentLoaded', () => {
         const cards = sections.s4.querySelectorAll('.memory-card');
         cards.forEach((card) => {
             card.classList.remove('card-hidden');
-
-            card.addEventListener('mousemove', (e) => {
-                const rect = card.getBoundingClientRect();
-                const x = e.clientX - rect.left;
-                const y = e.clientY - rect.top;
-                
-                // Tilt logic
-                const centerX = rect.width / 2;
-                const centerY = rect.height / 2;
-                const rotateX = (y - centerY) / 8;
-                const rotateY = (centerX - x) / 8;
-                
-                card.querySelector('.memory-card-inner').style.transform = 
-                    (card.classList.contains('flipped') ? 'rotateY(180deg) ' : '') + 
-                    `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
-                
-                // Shine logic
-                const px = (x / rect.width) * 100;
-                const py = (y / rect.height) * 100;
-                card.style.setProperty('--mx', `${px}%`);
-                card.style.setProperty('--my', `${py}%`);
-            });
-
-            card.addEventListener('mouseleave', () => {
-                card.querySelector('.memory-card-inner').style.transform = 
-                    card.classList.contains('flipped') ? 'rotateY(180deg)' : '';
-            });
 
             card.addEventListener('click', (e) => {
                 if (!card.classList.contains('flipped')) {
@@ -382,20 +354,24 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // Memory Board Interactive Scatter (Optional: can add JS positioning here if needed)
-    const memoryBoard = document.getElementById('memory-board');
-    if (memoryBoard) {
-        const items = memoryBoard.querySelectorAll('.polaroid');
-        items.forEach(item => {
-            // Slight random variation to rotation and position for 'scatter' effect
-            const r = (Math.random() * 10 - 5).toFixed(2);
-            const x = (Math.random() * 20 - 10).toFixed(2);
-            const y = (Math.random() * 20 - 10).toFixed(2);
-            item.style.setProperty('--rotation', `${r}deg`);
-            item.style.setProperty('--x', `${x}px`);
-            item.style.setProperty('--y', `${y}px`);
-        });
+    const slider = document.getElementById('memory-slider');
+    const prevBtn = document.querySelector('.prev-btn');
+    const nextBtn = document.querySelector('.next-btn');
+    let currentSlide = 0;
+
+    function moveSlider() {
+        if (!slider) return;
+        slider.style.transform = `translateX(-${currentSlide * 100}%)`;
     }
+
+    if (nextBtn) nextBtn.addEventListener('click', () => {
+        const max = slider.querySelectorAll('.gallery-item').length;
+        if (currentSlide < max - 1) { currentSlide++; moveSlider(); }
+    });
+
+    if (prevBtn) prevBtn.addEventListener('click', () => {
+        if (currentSlide > 0) { currentSlide--; moveSlider(); }
+    });
 
     function updateLoveCounter() {
         const startDate = new Date('2026-03-03T00:00:00');
@@ -445,76 +421,30 @@ document.addEventListener('DOMContentLoaded', () => {
         setTimeout(() => b.remove(), 1000);
     }
 
-    let fireworksActive = false;
     function startFireworks() {
-        if (fireworksActive) return;
-        fireworksActive = true;
+        const interval = setInterval(() => { createFirework(); }, 800);
+        setTimeout(() => clearInterval(interval), 10000);
+    }
+
+    function createFirework() {
         const canvas = document.getElementById('fireworks-canvas');
         if (!canvas) return;
-        const ctx = canvas.getContext('2d');
-        canvas.width = window.innerWidth;
-        canvas.height = window.innerHeight;
-
-        const particles = [];
+        const x = Math.random() * 80 + 10;
+        const y = Math.random() * 60 + 20;
         const colors = ['#f04299', '#ffb3e6', '#ffd700', '#28ca42', '#87ceeb'];
-
-        function createParticle(x, y, isHeart = false) {
-            const count = isHeart ? 50 : 30;
-            for (let i = 0; i < count; i++) {
-                const angle = isHeart ? getHeartAngle(i, count) : Math.random() * Math.PI * 2;
-                const speed = isHeart ? Math.random() * 3 + 2 : Math.random() * 5 + 2;
-                particles.push({
-                    x, y,
-                    vx: Math.cos(angle) * speed,
-                    vy: Math.sin(angle) * speed,
-                    alpha: 1,
-                    color: colors[Math.floor(Math.random() * colors.length)],
-                    size: Math.random() * 3 + 1
-                });
-            }
+        for (let i = 0; i < 30; i++) {
+            const p = document.createElement('div');
+            p.classList.add('firework-particle');
+            p.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+            p.style.left = x + '%';
+            p.style.top = y + '%';
+            const angle = Math.random() * Math.PI * 2;
+            const dist = Math.random() * 150 + 50;
+            p.style.setProperty('--ex', Math.cos(angle) * dist + 'px');
+            p.style.setProperty('--ey', Math.sin(angle) * dist + 'px');
+            canvas.appendChild(p);
+            setTimeout(() => p.remove(), 1000);
         }
-
-        function getHeartAngle(i, total) {
-            const t = (i / total) * Math.PI * 2;
-            const x = 16 * Math.pow(Math.sin(t), 3);
-            const y = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
-            return Math.atan2(y, x);
-        }
-
-        function animate() {
-            if (!fireworksActive) return;
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-            
-            for (let i = particles.length - 1; i >= 0; i--) {
-                const p = particles[i];
-                p.x += p.vx;
-                p.y += p.vy;
-                p.vy += 0.05; // gravity
-                p.alpha -= 0.01;
-                
-                if (p.alpha <= 0) {
-                    particles.splice(i, 1);
-                } else {
-                    ctx.globalAlpha = p.alpha;
-                    ctx.fillStyle = p.color;
-                    ctx.beginPath();
-                    ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-                    ctx.fill();
-                }
-            }
-            requestAnimationFrame(animate);
-        }
-
-        const interval = setInterval(() => {
-            createParticle(Math.random() * canvas.width, Math.random() * canvas.height * 0.7, Math.random() > 0.5);
-        }, 600);
-        
-        animate();
-
-        setTimeout(() => {
-            clearInterval(interval);
-            setTimeout(() => { fireworksActive = false; ctx.clearRect(0, 0, canvas.width, canvas.height); }, 3000);
-        }, 10000);
     }
 
     function createConfetti() {
@@ -637,7 +567,7 @@ document.addEventListener('DOMContentLoaded', () => {
         item.addEventListener('click', () => {
             const img = item.querySelector('img');
             const video = item.querySelector('video');
-            const text = item.querySelector('.polaroid-caption')?.innerText || "";
+            const text = item.querySelector('.polaroid-text')?.innerText || "";
 
             lightboxContainer.innerHTML = "";
 
@@ -669,99 +599,27 @@ document.addEventListener('DOMContentLoaded', () => {
     if (lightbox) lightbox.addEventListener('click', (e) => {
         if (e.target === lightbox) closeLightbox();
     });
-
-    // Magnetic Buttons
-    const magneticBtns = document.querySelectorAll('.cute-button, .player-btn');
-    magneticBtns.forEach(btn => {
-        btn.addEventListener('mousemove', (e) => {
-            const rect = btn.getBoundingClientRect();
-            const x = e.clientX - rect.left - rect.width / 2;
-            const y = e.clientY - rect.top - rect.height / 2;
-            btn.style.transform = `translate(${x * 0.3}px, ${y * 0.3}px) scale(1.05)`;
-        });
-        btn.addEventListener('mouseleave', () => {
-            btn.style.transform = '';
-        });
-    });
 });
 
 let currentAudio = null;
-let currentPlaylistIndex = 0;
-const playlist = [
-    { id: 'song1', title: 'Dil Cheeze Tujhe Dedi', desc: 'Just for you', art: 'assets/music1.jpg' },
-    { id: 'song2', title: 'If the world was ending', desc: "I'd want to be next to you", art: 'assets/music2.jpg' },
-    { id: 'song3', title: 'Perfect', desc: 'To the girl of my dreams', art: 'assets/music3.jpg' }
-];
-
-function playSong(id, title, desc, art) {
+function playSong(id) {
     const audio = document.getElementById(id);
-    const card = document.querySelector('.now-playing-card');
-    const bg = document.getElementById('playing-bg');
-    const artImg = document.getElementById('current-album-art');
-    const titleEl = document.getElementById('current-song-title');
-    const descEl = document.getElementById('current-song-desc');
-    const masterBtn = document.getElementById('master-play-btn');
 
     if (currentAudio && currentAudio !== audio) {
         currentAudio.pause();
         currentAudio.currentTime = 0;
-        document.querySelectorAll('.song-status').forEach(s => s.textContent = '▶');
-        document.querySelectorAll('.song-row').forEach(r => r.classList.remove('active'));
+        currentAudio.parentElement.querySelector('.play-icon').textContent = '▶';
     }
 
     if (audio.paused) {
         if (window.pauseBgMusicForPlaylist) window.pauseBgMusicForPlaylist();
         audio.play().catch(() => { });
-        masterBtn.textContent = '⏸';
-        document.getElementById('status-' + id).textContent = '⏸';
-        document.getElementById('status-' + id).parentElement.classList.add('active');
-        card.classList.add('playing');
-        
-        // Update UI
-        if (title) titleEl.textContent = title;
-        if (desc) descEl.textContent = desc;
-        if (art) {
-            artImg.src = art;
-            bg.style.backgroundImage = `url(${art})`;
-        }
-        
+        audio.parentElement.querySelector('.play-icon').textContent = '⏸';
         currentAudio = audio;
-        currentPlaylistIndex = playlist.findIndex(p => p.id === id);
-        
-        // Progress Listener
-        audio.ontimeupdate = () => {
-            const pct = (audio.currentTime / audio.duration) * 100;
-            document.getElementById('music-progress').style.width = pct + '%';
-        };
     } else {
         audio.pause();
-        masterBtn.textContent = '▶';
-        document.getElementById('status-' + id).textContent = '▶';
-        card.classList.remove('playing');
+        audio.parentElement.querySelector('.play-icon').textContent = '▶';
         if (currentAudio === audio) currentAudio = null;
         if (window.resumeBgMusicAfterPlaylist) window.resumeBgMusicAfterPlaylist();
     }
-}
-
-function togglePlayMaster() {
-    if (!currentAudio) {
-        const first = playlist[0];
-        playSong(first.id, first.title, first.desc, first.art);
-    } else {
-        const id = playlist[currentPlaylistIndex].id;
-        const p = playlist[currentPlaylistIndex];
-        playSong(id, p.title, p.desc, p.art);
-    }
-}
-
-function nextSong() {
-    currentPlaylistIndex = (currentPlaylistIndex + 1) % playlist.length;
-    const p = playlist[currentPlaylistIndex];
-    playSong(p.id, p.title, p.desc, p.art);
-}
-
-function prevSong() {
-    currentPlaylistIndex = (currentPlaylistIndex - 1 + playlist.length) % playlist.length;
-    const p = playlist[currentPlaylistIndex];
-    playSong(p.id, p.title, p.desc, p.art);
 }
