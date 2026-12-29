@@ -41,12 +41,6 @@ body {
     font-family: 'Fredoka', sans-serif;
     overflow-x: hidden;
     background-color: var(--bg-light);
-    background-image:
-        radial-gradient(at 0% 0%, rgba(255, 238, 248, 1) 0, transparent 50%),
-        radial-gradient(at 100% 0%, rgba(248, 240, 255, 1) 0, transparent 50%),
-        radial-gradient(at 100% 100%, rgba(232, 244, 253, 1) 0, transparent 50%),
-        radial-gradient(at 0% 100%, rgba(240, 255, 244, 1) 0, transparent 50%);
-    background-attachment: fixed;
     min-height: 100vh;
 }
 
@@ -198,20 +192,16 @@ body {
 }
 
 .window {
-    background:
-        linear-gradient(#fff, #fff) padding-box,
-        linear-gradient(130deg, #ff8cc8, #ffd6ea, #b4f0ff, #ff8cc8) border-box;
+    background: #fff;
     border-radius: 12px;
     width: 90%;
     max-width: 500px;
     position: relative;
-    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
-    border: 3px solid transparent;
+    box-shadow: 0 10px 30px rgba(240, 66, 153, 0.12);
+    border: 2px solid #f7b8d8;
     overflow: hidden;
     flex-shrink: 0;
     transition: all 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-    background-size: 100% 100%, 260% 260%;
-    animation: borderGradientFlow 7s linear infinite, neonBorderPulse 2.8s ease-in-out infinite;
 }
 
 #intro-card.hidden,
@@ -445,7 +435,7 @@ body {
     padding: 11px 18px;
     border-radius: 50px;
     border: 2px solid rgba(240, 66, 153, 0.34);
-    background: linear-gradient(145deg, #ffe6f3 0%, #ffd5ec 52%, #fff2fa 100%);
+    background: #ffe6f3;
     font-family: "Trebuchet MS", Arial, "Helvetica Neue", Helvetica, sans-serif;
     font-weight: 600;
     color: #5e1042;
@@ -487,14 +477,14 @@ body {
 .reference-button:hover {
     transform: translateY(-3px) scale(1.02);
     box-shadow: 0 14px 28px rgba(240, 66, 153, 0.3);
-    background: linear-gradient(145deg, #ffd8ec 0%, #ffc8e5 100%);
+    background: #ffd4eb;
 }
 
 .reference-button-icon {
     width: 34px;
     height: 34px;
     border-radius: 50%;
-    background: linear-gradient(145deg, #f04299, #ff84c4);
+    background: #f04299;
     color: #fff;
     display: inline-flex;
     align-items: center;
@@ -647,14 +637,8 @@ body {
 h1 {
     font-family: 'Playfair Display', serif;
     font-size: 2.2rem;
-    color: transparent !important;
+    color: #f04299;
     margin-bottom: 12px;
-    background: linear-gradient(90deg, #ff1b6b, #45caff, #ff1b6b, #45caff);
-    background-size: 300% auto;
-    background-clip: text;
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent !important;
-    animation: neon-gradient-flow 4s linear infinite, neon-glow-pulse 2s ease-in-out infinite alternate;
     letter-spacing: -1px;
     font-weight: 700;
 }
@@ -662,14 +646,8 @@ h1 {
 h2 {
     font-family: 'Playfair Display', serif;
     font-size: 1.6rem;
-    color: transparent !important;
+    color: #d93684;
     margin-bottom: 12px;
-    background: linear-gradient(90deg, #ff0844, #ffb199, #ff0844, #ffb199);
-    background-size: 300% auto;
-    background-clip: text;
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent !important;
-    animation: neon-gradient-flow 5s linear infinite, neon-glow-pulse2 2s ease-in-out infinite alternate;
     letter-spacing: -0.5px;
 }
 
@@ -709,7 +687,7 @@ h2 {
     padding: 12px 24px;
     border: 1px solid rgba(240, 66, 153, 0.42);
     border-radius: 50px;
-    background: linear-gradient(135deg, #ff83c2, #f04299);
+    background: #f04299;
     color: white;
     cursor: pointer;
     transition: all 0.5s cubic-bezier(0.22, 1, 0.36, 1);
@@ -1036,19 +1014,13 @@ h2 {
     align-items: center;
     justify-content: center;
     overflow: hidden;
-    border: 3px double transparent;
-    background-image: linear-gradient(white, white),
-        linear-gradient(45deg, #ffb3e6, #f04299, #ffe066);
-    background-origin: border-box;
-    background-clip: padding-box, border-box;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    border: 2px solid #ffb3e6;
+    background: #fff;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.08);
 }
 
 .memory-card-front {
     background-color: #fff;
-    background-image:
-        linear-gradient(white, white),
-        linear-gradient(45deg, #ff9a9e 0%, #fad0c4 99%, #fad0c4 100%);
 }
 
 .memory-card-front img {
@@ -1064,7 +1036,7 @@ h2 {
 }
 
 .memory-card-back {
-    background: linear-gradient(135deg, #fff0f5, #fff);
+    background: #fff5f9;
     color: #444;
     transform: rotateY(180deg);
     padding: 15px;
@@ -1188,10 +1160,7 @@ h2 {
     font-size: 3.5rem;
     margin-bottom: 20px;
     text-align: center;
-    background: linear-gradient(135deg, #f04299, #ffb3e6);
-    background-clip: text;
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
+    color: #f04299;
     animation: celebratePop 1.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) infinite alternate;
 }
 
@@ -1414,12 +1383,7 @@ body.starry-night {
     --ios-glass-border: rgba(255, 255, 255, 0.2);
     --ios-text-main: #f4f7ff;
     --ios-text-muted: #c9d6f3;
-    background-color: #fce4ec;
-    background-image:
-        radial-gradient(at 0% 0%, rgba(15, 12, 41, 1) 0, transparent 50%),
-        radial-gradient(at 100% 0%, rgba(48, 43, 99, 1) 0, transparent 50%),
-        radial-gradient(at 100% 100%, rgba(36, 36, 62, 1) 0, transparent 50%),
-        radial-gradient(at 0% 100%, rgba(10, 10, 25, 1) 0, transparent 50%);
+    background-color: #14162c;
 }
 
 body.starry-night .stars-bg {
@@ -1445,19 +1409,14 @@ body.starry-night .theme-toggle {
 }
 
 body.starry-night .window {
-    background:
-        linear-gradient(var(--ios-glass-bg), var(--ios-glass-bg)) padding-box,
-        linear-gradient(130deg, rgba(255, 170, 219, 0.95), rgba(140, 229, 255, 0.95), rgba(255, 170, 219, 0.95)) border-box;
-    border: 1px solid transparent;
+    background: var(--ios-glass-bg);
+    border: 1px solid rgba(255, 179, 230, 0.45);
     box-shadow:
-        0 22px 44px rgba(0, 0, 0, 0.5),
-        0 0 22px rgba(240, 66, 153, 0.24),
-        inset 0 1px 0 rgba(255, 255, 255, 0.25);
-    backdrop-filter: blur(24px) saturate(140%);
-    -webkit-backdrop-filter: blur(24px) saturate(140%);
+        0 20px 40px rgba(0, 0, 0, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    backdrop-filter: blur(20px) saturate(125%);
+    -webkit-backdrop-filter: blur(20px) saturate(125%);
     overflow: hidden;
-    background-size: 100% 100%, 280% 280%;
-    animation: borderGradientFlow 6.2s linear infinite, nightNeonPulse 2.6s ease-in-out infinite;
 }
 
 @keyframes nightNeonPulse {
@@ -1551,7 +1510,7 @@ body.starry-night .love-counter {
 
 body.starry-night .reference-button {
     border-color: rgba(255, 170, 215, 0.55);
-    background: linear-gradient(145deg, rgba(255, 206, 232, 0.95), rgba(255, 183, 220, 0.94));
+    background: #ffd4eb;
     color: #641843;
 }
 
@@ -1563,7 +1522,7 @@ body.starry-night .carousel-btn {
 }
 
 body.starry-night .memory-card-back {
-    background: linear-gradient(135deg, rgba(42, 31, 62, 0.92), rgba(22, 20, 44, 0.95));
+    background: rgba(34, 28, 54, 0.94);
     border-color: rgba(255, 168, 214, 0.44);
 }
 
@@ -1852,7 +1811,7 @@ body.starry-night .grain-overlay {
 }
 
 .calendar-date {
-    background: linear-gradient(135deg, #ff83c2, #f04299);
+    background: #f04299;
     color: white;
     font-size: 0.8rem; /* Slightly smaller for overlay */
     font-weight: 600;
@@ -1885,7 +1844,7 @@ body.starry-night .grain-overlay {
     align-items: center;
     justify-content: center;
     gap: 6px;
-    background: linear-gradient(135deg, rgba(255, 224, 240, 0.85), rgba(240, 232, 255, 0.85));
+    background: #fff0f7;
     border: 2px dashed rgba(240, 66, 153, 0.35);
     border-radius: 12px;
     color: #b04178;
@@ -1904,7 +1863,7 @@ body.starry-night .grain-overlay {
 }
 
 body.starry-night .calendar-photo-placeholder {
-    background: linear-gradient(135deg, rgba(64, 42, 84, 0.7), rgba(34, 36, 68, 0.75));
+    background: rgba(48, 36, 68, 0.75);
     border-color: rgba(255, 179, 230, 0.4);
     color: #ffd0e8;
 }
@@ -2064,7 +2023,7 @@ body.starry-night .floating-hearts::after {
 .love-meter-fill {
     width: 0%;
     height: 100%;
-    background: linear-gradient(90deg, #f04299, #ffb3e6);
+    background: #f04299;
     position: absolute;
     left: 0;
     transition: width 2s cubic-bezier(0.4, 0, 0.2, 1);
@@ -2075,7 +2034,7 @@ body.starry-night .floating-hearts::after {
     font-size: 0.9rem;
     font-weight: 600;
     color: #fff;
-    background: linear-gradient(135deg, #f26dae, #f04299);
+    background: #f04299;
     border: 1px solid rgba(240, 66, 153, 0.5);
     border-radius: 50px;
     cursor: pointer;
@@ -2084,7 +2043,7 @@ body.starry-night .floating-hearts::after {
 }
 
 .minimal-btn:hover {
-    background: linear-gradient(135deg, #ff8cc8, #f04299);
+    background: #d93684;
     transform: translateY(-2px);
     box-shadow: 0 8px 18px rgba(240, 66, 153, 0.38);
 }
@@ -2188,7 +2147,7 @@ body.starry-night #love-meter-status {
     position: absolute;
     top: 50%;
     transform: translateY(-50%);
-    background: linear-gradient(135deg, #ffd5ea, #ffc1e3);
+    background: #ffd5ea;
     border: 1px solid rgba(240, 66, 153, 0.45);
     width: 40px;
     height: 40px;
@@ -2255,7 +2214,7 @@ body.starry-night #love-meter-status {
 }
 
 .secret-card {
-    background: linear-gradient(135deg, #1a1a1a, #333);
+    background: #1f1f24;
     padding: 40px;
     border-radius: 32px;
     border: 1px solid rgba(255, 255, 255, 0.1);
