@@ -4,6 +4,10 @@ An interactive, customizable birthday greeting website built with plain HTML, CS
 
 All personal photos, names, dates, and messages have been replaced with clean placeholders and local GIFs/stickers so you can customize it for anyone.
 
+## <img src="assets/icons/image.svg" width="18" height="18" align="absmiddle" alt=""> Preview
+
+![Home Screen Preview](assets/home-screen.png)
+
 ## <img src="assets/icons/sparkles.svg" width="18" height="18" align="absmiddle" alt=""> Features
 
 - <img src="assets/icons/sparkles.svg" width="14" height="14" align="absmiddle" alt=""> **Intro Card** with typewriter greeting, stickers, and Day / Starry Night mode toggle
@@ -23,6 +27,7 @@ All personal photos, names, dates, and messages have been replaced with clean pl
 ├── style.css           # Day & Starry Night styles (clean pastel palette)
 ├── script.js           # Animations, flip cards, counter, audio & lightbox logic
 ├── assets/
+│   ├── home-screen.png # Home screen preview shown above
 │   ├── bg-music.mp3    # Background instrumental track
 │   ├── music1–3.mp3    # Playlist tracks
 │   ├── music1–3.jpg    # Playlist cover artwork
@@ -34,6 +39,8 @@ All personal photos, names, dates, and messages have been replaced with clean pl
 │   ├── sticker2.png
 │   ├── hum.png
 │   └── icons/          # SVG icons used in this README
+├── .github/
+│   └── FUNDING.yml     # GitHub Sponsors configuration
 ├── .vscode/
 │   └── settings.json   # Live Server port config (5501)
 └── *.py                # Legacy HTML card helper scripts
@@ -68,6 +75,10 @@ Or open the folder in VS Code and start **Live Server** (configured to port `550
    ```
 4. **Music & Covers** — Replace `assets/bg-music.mp3`, `assets/music1–3.mp3`, and `assets/music1–3.jpg`, then update the song titles/descriptions in `index.html`.
 5. **Alternate Variant (`index2.html`)** — Drop `card-pic-1.jpg` through `card-pic-8.jpg` into `assets/` to populate the optional picture frames on the front of each card.
+
+## <img src="assets/icons/heart.svg" width="18" height="18" align="absmiddle" alt=""> Sponsor
+
+If you found this template helpful, you can support the project via [GitHub Sponsors](https://github.com/sponsors/dr5t).
 
 ## <img src="assets/icons/info.svg" width="18" height="18" align="absmiddle" alt=""> Notes
 
