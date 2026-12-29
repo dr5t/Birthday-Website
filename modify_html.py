@@ -4,15 +4,15 @@ with open('index.html', 'r', encoding='utf-8') as f:
     text = f.read()
 
 images = [
-    "assets/bhumi-p1.jpeg",
-    "assets/bhumip2.jpeg",
-    "assets/bhumip3.jpeg",
-    "assets/bhuimip4.jpeg",
-    "assets/bhumip5.jpeg",
-    "assets/bhumip6.jpeg",
-    "assets/bhumi7.jpeg",
-    "assets/bhumi8.jpeg",
-    "assets/bhumiii.jpeg"
+    "assets/memory-1.jpg",
+    "assets/memory-2.jpg",
+    "assets/memory-3.jpg",
+    "assets/memory-4.jpg",
+    "assets/memory-5.jpg",
+    "assets/memory-6.jpg",
+    "assets/memory-7.jpg",
+    "assets/memory-8.jpg",
+    "assets/memory-9.jpg"
 ]
 
 pattern = re.compile(

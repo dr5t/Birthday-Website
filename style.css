@@ -1877,6 +1877,38 @@ body.starry-night .grain-overlay {
     display: block;
 }
 
+.calendar-photo-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    background: linear-gradient(135deg, rgba(255, 224, 240, 0.85), rgba(240, 232, 255, 0.85));
+    border: 2px dashed rgba(240, 66, 153, 0.35);
+    border-radius: 12px;
+    color: #b04178;
+    font-family: 'Fredoka', sans-serif;
+    padding: 36px 10px 32px;
+}
+
+.calendar-photo-placeholder .placeholder-icon {
+    font-size: 1.8rem;
+}
+
+.calendar-photo-placeholder .placeholder-label {
+    font-size: 0.78rem;
+    font-weight: 500;
+    opacity: 0.85;
+}
+
+body.starry-night .calendar-photo-placeholder {
+    background: linear-gradient(135deg, rgba(64, 42, 84, 0.7), rgba(34, 36, 68, 0.75));
+    border-color: rgba(255, 179, 230, 0.4);
+    color: #ffd0e8;
+}
+
 .calendar-event {
     font-family: 'Outfit', sans-serif;
     font-size: 0.75rem; /* Smaller for overlay */
